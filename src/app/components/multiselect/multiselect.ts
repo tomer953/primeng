@@ -74,9 +74,9 @@ export class MultiSelectItem {
             'p-multiselect-chip': display === 'chip',
             'p-focus':focus,
             'p-disabled': disabled}" [ngStyle]="style" [class]="styleClass"
-            (click)="onMouseclick($event,in)">
+            (click)="onMouseclick($event,inputEl)">
             <div class="p-hidden-accessible">
-                <input #in type="text" readonly="readonly" [attr.id]="inputId" [attr.name]="name" (focus)="onInputFocus($event)" (blur)="onInputBlur($event)"
+                <input #inputEl type="text" readonly="readonly" [attr.id]="inputId" [attr.name]="name" (focus)="onInputFocus($event)" (blur)="onInputBlur($event)"
                        [disabled]="disabled" [attr.tabindex]="tabindex" (keydown)="onKeydown($event)" aria-haspopup="listbox" [attr.aria-expanded]="overlayVisible"
                        [attr.aria-labelledby]="ariaLabelledBy" role="listbox">
             </div>
@@ -290,7 +290,7 @@ export class MultiSelect implements OnInit,AfterViewInit,AfterContentInit,AfterV
 
     @ViewChild('filterInput') filterInputChild: ElementRef;
 
-    @ViewChild('in') accessibleViewChild: ElementRef;
+    @ViewChild('inputEl') accessibleViewChild: ElementRef;
 
     @ContentChild(Footer) footerFacet;
 
